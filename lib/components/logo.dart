@@ -8,8 +8,8 @@ class Logo extends SpriteComponent with HasGameRef<FlappyBirdGame>, CollisionCal
 
   @override
   Future<void> onLoad() async {
-    size = Vector2(100, 100);
-    position = Vector2(10, 50);
+    size = Vector2(70, 70);
+    position = Vector2(10, 40);
     priority = 10;
 
     sprite = await Sprite.load('octo_logo.png');
