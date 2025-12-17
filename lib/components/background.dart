@@ -6,7 +6,9 @@ class Background extends SpriteComponent with HasGameRef<FlappyBirdGame> {
 
   @override
   Future<void> onLoad() async {
-    sprite = await Sprite.load('background_2.jpeg');
+    final image = await gameRef.images.load('bg.png');
+    sprite = Sprite(image);
+    // sprite = await Sprite.load('bg.png');
 
     // 👇 Make background fit the whole game size
     size = gameRef.size;

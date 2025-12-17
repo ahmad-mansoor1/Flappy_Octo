@@ -1,9 +1,8 @@
-import 'package:flame/events.dart';
 import 'package:flame/game.dart';
-import 'package:flutter/services.dart'; // for LogicalKeyboardKey, KeyEvent
+import 'package:flame/input.dart';
+import 'package:flutter/services.dart';
 import 'package:flappy_bird_game/components/logo.dart';
 import 'package:flutter/material.dart';
-
 import '../components/background.dart';
 import '../components/bird.dart';
 import '../components/ground.dart';
@@ -85,15 +84,37 @@ class FlappyBirdGame extends FlameGame with TapDetector, HasCollisionDetection, 
       context: buildContext!,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: const Text('Game Over'),
-        content: Text('Your Score is $score'),
+        backgroundColor: Colors.cyan,
+        elevation: 4,
+        contentPadding: EdgeInsets.only(top: 20),
+        actionsPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 30),
+
+        // title: const Text('Game Over'),
+        // content: Text('Your Score is $score'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [ClipRRect(borderRadius: BorderRadius.circular(12), child: Image.asset('assets/images/game_over.jpg', height: 140))],
+        ),
         actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              resetGame();
-            },
-            child: const Text('Restart'),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Octo Score: $score',
+                style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  resetGame();
+                },
+                child: const Text(
+                  'Restart',
+                  style: TextStyle(color: Colors.red, fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
           ),
         ],
       ),

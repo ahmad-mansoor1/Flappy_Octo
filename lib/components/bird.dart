@@ -18,7 +18,7 @@ class Bird extends SpriteComponent with CollisionCallbacks {
   @override
   Future<void> onLoad() async {
     // sprite = await Sprite.load('red_bird.png');
-    sprite = await Sprite.load('chog.png');
+    sprite = await Sprite.load('octo.png');
 
     add(RectangleHitbox());
   }
