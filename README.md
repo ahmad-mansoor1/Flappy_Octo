@@ -1,6 +1,11 @@
 # flappy_bird_game
 
-A new Flutter project.
+flappy_bird_game
+# Screenshot
+
+<img width="300 " height="600" alt="WhatsApp Image 2026-06-04 at 3 07 49 PM" src="https://github.com/user-attachments/assets/f8054d59-20a5-4005-b303-fcfb4b4654c0" />
+
+<img width="300" height="600" alt="WhatsApp Image 2026-06-04 at 3 07 50 PM" src="https://github.com/user-attachments/assets/0e665576-1ccc-4c3c-bb9e-b04313f9699b" />
 
 ## Getting Started
 
